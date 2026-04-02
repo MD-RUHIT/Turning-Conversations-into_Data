@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klozer Blog Preview</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --accent: #16a34a;
+      --accent-dark: #15803d;
+      --soft: #f8fafc;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #ecfdf5 0%, #f8fafc 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 72px 0 40px;
+      text-align: center;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #dcfce7;
+      color: var(--accent-dark);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 1.1;
+      margin: 18px auto 16px;
+      max-width: 920px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #334155;
+      max-width: 760px;
+      margin: 0 auto 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      display: inline-block;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    .btn-secondary {
+      background: white;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .preview-wrap {
+      padding: 28px 0 72px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .article-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+    }
+
+    .article-banner {
+      background: linear-gradient(135deg, #052e16, #166534);
+      padding: 42px 34px;
+      color: white;
+    }
+
+    .article-banner small {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .article-banner h2 {
+      margin: 0;
+      font-size: clamp(26px, 3.2vw, 40px);
+      line-height: 1.15;
+      max-width: 760px;
+    }
+
+    .article-body {
+      padding: 30px 34px 34px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hook {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+
+    .article-body p {
+      margin: 0 0 16px;
+      color: #334155;
+      font-size: 16px;
+    }
+
+    .insight-box {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      margin: 24px 0;
+    }
+
+    .insight-box h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-left: 20px;
+      color: #334155;
+    }
+
+    .bullet-list li { margin-bottom: 10px; }
+
+    .side-panel {
+      display: grid;
+      gap: 20px;
+    }
+
+    .mini-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06);
+    }
+
+    .mini-card h3 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .score-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .score-box strong {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .steps {
+      margin: 0;
+      padding-left: 18px;
+      color: #334155;
+    }
+
+    .steps li { margin-bottom: 10px; }
+
+    .cta {
+      margin-top: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 26px 0 46px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .article-banner,
+      .article-body,
+      .mini-card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="container">
+      <span class="tag">Klozer Blog Preview</span>
+      <h1>Technical deep-dive article page you can show in your presentation</h1>
+      <p>
+        Use this clean webpage as a professional article preview card. It looks like a real published blog post,
+        so you can show it in slides and also share the page link directly.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#article">View Article Preview</a>
+        <a class="btn btn-secondary" href="#dashboard">See Dashboard Highlights</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="preview-wrap" id="article">
+    <div class="container">
+      <div class="grid">
+        <article class="article-card">
+          <div class="article-banner">
+            <small>Published on klozer.io/blog</small>
+            <h2>Turning Conversations into Data: Using Klozer’s AI Conversation Scoring to Coach Top Closers</h2>
+          </div>
+
+          <div class="article-body">
+            <div class="meta">
+              <span>Category: Conversation Scoring</span>
+              <span>Type: Technical Deep-Dive</span>
+              <span>Focus: Real-Time Analytics</span>
+            </div>
+
+            <p class="hook">Every sales manager has asked this question at some point: why are some agents closing consistently while others struggle — even with the same leads?</p>
+
+            <p>
+              The answer is almost always hidden inside conversations. The problem is, most teams don’t have a reliable way to measure those conversations at scale.
+            </p>
+
+            <p>
+              That’s where Klozer’s AI Conversation Scoring and Real-Time Analytics change the game.
+            </p>
+
+            <p>
+              Instead of guessing what’s working, managers can now see exactly what top performers do differently — and coach the rest of the team using data, not intuition.
+            </p>
+
+            <div class="insight-box">
+              <h3>The Hidden Problem: Managers Can’t Listen to Every Call</h3>
+              <p>In most call centers, coaching depends on random call sampling.</p>
+              <p>Managers review a few calls per week and try to identify patterns. But this creates three major issues:</p>
+              <ul class="bullet-list">
+                <li>Weak performers slip through unnoticed</li>
+                <li>Coaching becomes subjective</li>
+                <li>Top-performer behaviors remain undocumented</li>
+              </ul>
+              <p>As a result, teams improve slowly — or not at all.</p>
+              <p>Klozer solves this by analyzing every conversation automatically.</p>
+            </div>
+
+            <h3>The Insight: Top Closers Follow Patterns — and AI Can Detect Them</h3>
+            <p>High-performing agents aren’t just “better talkers.”</p>
+            <p>They:</p>
+            <ul class="bullet-list">
+              <li>Ask the right questions earlier</li>
+              <li>Reduce hesitation moments</li>
+              <li>Handle objections confidently</li>
+              <li>Maintain stronger engagement signals</li>
+            </ul>
+
+            <p>
+              Klozer’s AI Conversation Scoring converts these behaviors into measurable performance signals inside the dashboard.
+            </p>
+
+            <p>Instead of reviewing calls manually, managers instantly see:</p>
+            <ul class="bullet-list">
+              <li>Engagement score</li>
+              <li>Objection handling effectiveness</li>
+              <li>Talk-to-listen ratio</li>
+              <li>Response timing patterns</li>
+              <li>Closing language indicators</li>
+            </ul>
+
+            <p>This transforms conversations into actionable performance data.</p>
+
+            <h3>How Managers Use the Klozer Dashboard to Identify Struggling Agents</h3>
+            <p>Inside the Klozer dashboard, conversation performance becomes visible in real time.</p>
+            <p>Managers can:</p>
+
+            <h3>1. Spot Performance Gaps Instantly</h3>
+            <p>Agents with low engagement scores appear immediately in analytics views.</p>
+            <p>Instead of waiting weeks for results to drop, supervisors can intervene early.</p>
+            <p><strong>Example:</strong></p>
+            <p>
+              An agent with strong call volume but weak engagement scores may be speaking too fast, interrupting customers, or missing qualification steps.
+            </p>
+            <p>This becomes visible immediately.</p>
+
+            <h3>2. Compare Agents Against Top Performers</h3>
+            <p>Conversation scoring allows managers to benchmark agents against team leaders.</p>
+            <p><strong>For example:</strong></p>
+            <p>
+              Top closers may maintain a 60:40 listen-to-talk ratio, while struggling agents dominate conversations with 80% talk time.
+            </p>
+            <p>That difference alone can explain lost conversions.</p>
+            <p>Now coaching becomes precise.</p>
+
+            <h3>3. Identify Objection Handling Weaknesses</h3>
+            <p>Klozer highlights where conversations lose momentum.</p>
+            <p>Managers can see:</p>
+            <ul class="bullet-list">
+              <li>Where prospects hesitate</li>
+              <li>When objections appear</li>
+              <li>How agents respond</li>
+            </ul>
+            <p>Instead of generic feedback like:</p>
+            <p><em>“Improve objection handling”</em></p>
+            <p>they can coach:</p>
+            <p><em>“Pause after pricing questions and confirm value before responding.”</em></p>
+            <p>That level of clarity accelerates improvement.</p>
+
+            <h3>4. Track Coaching Impact in Real Time</h3>
+            <p>Traditional coaching takes weeks to evaluate.</p>
+            <p>With Klozer’s analytics, managers see changes immediately.</p>
+            <p>If engagement scores rise after training sessions, coaching is working.</p>
+            <p>If they don’t, adjustments happen quickly.</p>
+            <p>This creates a continuous improvement loop across the team.</p>
+
+            <h3>A Practical Coaching Workflow Using Klozer</h3>
+            <p>Here’s how managers typically apply conversation scoring inside daily operations:</p>
+            <ol class="steps">
+              <li>Open the analytics dashboard and review engagement score trends</li>
+              <li>Filter agents below performance benchmarks</li>
+              <li>Identify specific conversation breakdown points</li>
+              <li>Compare with top-performer call patterns</li>
+              <li>Deliver targeted coaching recommendations</li>
+              <li>Track score improvements over the next call cycle</li>
+            </ol>
+
+            <p>Instead of reviewing random calls, managers coach with precision.</p>
+
+            <h3>Real Impact: From Guesswork to Scalable Coaching</h3>
+            <p>Teams using conversation scoring shift from reactive supervision to proactive coaching.</p>
+            <p>Instead of asking:</p>
+            <p><em>“Why aren’t conversions improving?”</em></p>
+            <p>they start asking:</p>
+            <p><em>“Which conversation behavior should we optimize next?”</em></p>
+            <p>That shift transforms team performance.</p>
+            <p>
+              When managers understand exactly what happens inside successful calls, they can replicate success across the entire floor.
+            </p>
+
+            <h3>Conclusion</h3>
+            <p>
+              Conversation quality has always determined sales outcomes — but until now, it was difficult to measure consistently.
+            </p>
+            <p>
+              Klozer’s AI Conversation Scoring turns every interaction into coaching intelligence, helping managers identify struggling agents faster and scale the behaviors of top closers across their teams.
+            </p>
+            <p>
+              If you want to coach smarter instead of listening longer, it starts with making conversations measurable.
+            </p>
+
+            <div class="cta">
+              <a class="btn btn-primary" href="#">Book a Demo</a>
+            </div>
+          </div>
+        </article>
+
+        <aside class="side-panel" id="dashboard">
+          <div class="mini-card">
+            <h3>Dashboard snapshot</h3>
+            <p>Example metrics a manager can review instantly inside Klozer.</p>
+            <div class="score-grid">
+              <div class="score-box">
+                <strong>72%</strong>
+                <span>Engagement Score</span>
+              </div>
+              <div class="score-box">
+                <strong>61:39</strong>
+                <span>Talk / Listen Ratio</span>
+              </div>
+              <div class="score-box">
+                <strong>18s</strong>
+                <span>Avg. Response Delay</span>
+              </div>
+              <div class="score-box">
+                <strong>3</strong>
+                <span>Objection Moments</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h3>How managers use it</h3>
+            <ol class="steps">
+              <li>Open the analytics dashboard</li>
+              <li>Filter agents below benchmark</li>
+              <li>Review conversation weak points</li>
+              <li>Compare with top closers</li>
+              <li>Coach with specific feedback</li>
+              <li>Track score improvement</li>
+            </ol>
+          </div>
+
+          <div class="mini-card">
+            <h3>Perfect for your slide</h3>
+            <p>
+              Take a screenshot of this page and place it on one presentation slide as a real article preview.
+              It will look much more professional than pasting the whole blog into the slide.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    Built as a presentation-ready preview page for your Klozer assessment.
+  </div>
+</body>
+</html>
